@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% load static tailwind_tags %}
+
+{% block title %}BMI{% endblock title %}
+
+{% block css_files %}
+    {% tailwind_css %}
+{% endblock css_files %}
+
+{% block content %}
+    <h1>BMI calculator</h1>
+{% endblock content %}
