@@ -1,5 +1,6 @@
 from django.shortcuts import render
 from .forms import BmiCalculatorForm
+from .models import Bmi
 
 def index(request):
     result = ''
@@ -21,6 +22,13 @@ def index(request):
                 bmi_category = 'Obese'
             elif result > 34.9:
                 bmi_category = 'Extremely obese'
+
+            bmi_item = Bmi(
+                result = result,
+                category = bmi_category
+            )
+            bmi_item.save()
+            
     else:
         form = BmiCalculatorForm() 
     return render(request, 'bmiapp/index.html', {
