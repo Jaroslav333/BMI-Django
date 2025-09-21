@@ -8,12 +8,26 @@
 {% endblock css_files %}
 
 {% block content %}
-    <h1>BMI calculator</h1>
-    <form method='POST'>
-        {% csrf_token %}
-        {{ form.as_p }}
-        <button>Calculate</button>
-    </form>
-    <p>Result: {{ result }}</p>
-    <p>Category: {{ bmi_category }}</p>
+    <section class=''>
+        <div class='flex flex-col text-center mt-10'>
+            <div>  
+                <h1 class='text-5xl text-gray-300'>BMI</h1>
+            </div>
+            <div class='text-gray-300 mb-5'>           
+                <form method='POST' class='flex flex-col'>
+                    {% csrf_token %}
+                    
+                    {% for field in form %}
+                        <span class='p-2'>{{ field }}</span>
+                    {% endfor %}
+
+                    <button>Calculate</button>
+                </form>
+            </div>
+            <div class='text-gray-300'>
+                <p>Your BMI: {{ result }}</p>
+                <p>Category: {{ bmi_category }}</p>
+            </div>
+        </div>
+    </section>
 {% endblock content %}
