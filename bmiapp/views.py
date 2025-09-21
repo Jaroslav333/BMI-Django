@@ -1,8 +1,18 @@
 from django.shortcuts import render
 from .forms import BmiCalculatorForm
 from .models import Bmi
+from django.db.models import Avg, Max, Min 
 
 def index(request):
+    # Statistics
+    num_users = Bmi.objects.all().count()
+    all_users = Bmi.objects.all()
+    avg_bmi = all_users.aggregate(Avg('result'))
+    avg_bmi_value = round(avg_bmi['result__avg'], 2)
+    max_bmi = all_users.aggregate(Max('result'))
+    min_bmi = all_users.aggregate(Min('result'))
+
+
     result = ''
     bmi_category = ''
     if request.method == 'POST':
@@ -35,4 +45,8 @@ def index(request):
         'form':form,
         'result':result,
         'bmi_category':bmi_category,
+        'num_users': num_users,
+        'avg_bmi_value':avg_bmi_value,
+        'max_bmi':max_bmi,
+        'min_bmi':min_bmi,
     })
