@@ -12,6 +12,13 @@ def index(request):
     max_bmi = all_users.aggregate(Max('result'))
     min_bmi = all_users.aggregate(Min('result'))
 
+    # Categorie counter
+    underweight = Bmi.objects.filter(category='Underweight').count()
+    normal_weight = Bmi.objects.filter(category='Normal weight').count()
+    overweight = Bmi.objects.filter(category='Overweight').count()
+    obese = Bmi.objects.filter(category='Obese').count()
+    extrem_obese = Bmi.objects.filter(category='Extremely obese').count()
+
 
     result = ''
     bmi_category = ''
@@ -49,4 +56,10 @@ def index(request):
         'avg_bmi_value':avg_bmi_value,
         'max_bmi':max_bmi,
         'min_bmi':min_bmi,
+        'underweight':underweight,
+        'normal_weight':normal_weight,
+        'overweight':overweight,
+        'obese':obese,
+        'extrem_obese':extrem_obese,
+
     })
