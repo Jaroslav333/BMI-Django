@@ -1,7 +1,10 @@
 from django.shortcuts import render
 from .forms import BmiCalculatorForm
 from .models import Bmi
-from django.db.models import Avg, Max, Min 
+from django.db.models import Avg, Max, Min
+import pandas as pd
+import matplotlib.pyplot as plt
+import io, base64 
 
 def index(request):
     # Statistics
@@ -12,13 +15,33 @@ def index(request):
     max_bmi = all_users.aggregate(Max('result'))
     min_bmi = all_users.aggregate(Min('result'))
 
-    # Categorie counter
+    # Categories counter
     underweight = Bmi.objects.filter(category='Underweight').count()
     normal_weight = Bmi.objects.filter(category='Normal weight').count()
     overweight = Bmi.objects.filter(category='Overweight').count()
     obese = Bmi.objects.filter(category='Obese').count()
     extrem_obese = Bmi.objects.filter(category='Extremely obese').count()
 
+    ## Graph
+    occurence_number = [underweight, normal_weight, overweight, obese, extrem_obese]
+    categories = ['Underweight', 'Normal weight', 'Overweight', 'Obese', 'Extreme obese']
+    fig, ax = plt.subplots()
+    frequency = pd.Series(index=categories, data=occurence_number)
+    frequency.plot(kind='pie', autopct='%1.1f%%', startangle=90, ax=ax)
+    plt.title('BMI Categories')
+    plt.ylabel('')
+    # plt.show()
+
+    # insert graph into memory as a png image
+    buffer = io.BytesIO()
+    fig.savefig(buffer, format='png')
+    buffer.seek(0)
+    image_png = buffer.getvalue()
+    buffer.close()
+
+    # encode graph into base64
+    graph_base64 = base64.b64encode(image_png).decode('utf-8')
+    graph = 'data:image/png;base64,' + graph_base64
 
     result = ''
     bmi_category = ''
@@ -61,5 +84,5 @@ def index(request):
         'overweight':overweight,
         'obese':obese,
         'extrem_obese':extrem_obese,
-
+        'graph':graph,
     })
