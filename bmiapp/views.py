@@ -1,4 +1,4 @@
-from django.shortcuts import render
+from django.shortcuts import render, redirect
 from .forms import BmiCalculatorForm
 from .models import Bmi
 from django.db.models import Avg, Max, Min
@@ -68,7 +68,6 @@ def index(request):
                 category = bmi_category
             )
             bmi_item.save()
-            
     else:
         form = BmiCalculatorForm() 
     return render(request, 'bmiapp/index.html', {

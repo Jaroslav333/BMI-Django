@@ -13,18 +13,26 @@
             <div>  
                 <h1 class='text-5xl text-gray-300 mt-10 mb-2'>BMI</h1>
             </div>
-            <div class='text-gray-300 mb-5'>           
-                <form method='POST' class='flex flex-col items-center'>
-                    {% csrf_token %}
-                    
-                    {% for field in form %}
-                        <span class='p-2'>{{ field }}</span>
-                    {% endfor %}
+            <div class='text-gray-300 mb-5'>
+                <div>          
+                    <form method='POST' class='flex flex-col items-center'>
+                        {% csrf_token %}
+                        
+                        {% for field in form %}
+                            <span class='p-2'>{{ field }}</span>
+                        {% endfor %}
 
-                    
-                    <button class='w-[130px] bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 hover:text-white transition '>Calculate</button>
-                    
-                </form>
+                        
+                        <button class='w-[130px] bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 hover:text-white transition '>Calculate</button>
+                        
+                    </form>
+                </div>
+                <div> 
+                    <form action="{% url "index-url" %}" method='POST'>
+                        {% csrf_token %}
+                        <button class='w-[130px] text-gray-300 bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 hover:text-white transition mb-3'>Reset</button>
+                    </form>
+                </div>
             </div>
             <div class='text-gray-300'>
                 <p>Your BMI: {{ result }}</p>
@@ -40,7 +48,7 @@
                 </div>
             </div>
             <div class='mt-5'>
-                <h2 class='text-yellow-300 text-[20px]'>Frequence of BMI categories</h2>
+                <h2 class='text-yellow-300 text-[20px]'>Frequency of BMI categories</h2>
                 <div class='text-yellow-300 text-[13px]'>
                     <p>Underweight: {{ underweight }}</p>
                     <p>Normal weight: {{ normal_weight }}</p>
@@ -48,6 +56,10 @@
                     <p>Obese: {{ obese }}</p>
                     <p>Extreme obese: {{ extrem_obese }}</p>
                 </div>
+            </div>
+            <div class='mt-2.5'>
+                <img src="{{ graph }}" alt="" class="shadow-lg rounded max-w-sm mx-auto md:max-w-md">
+                <button type='button' onclick='location.reload()' class='w-[130px] text-gray-300 bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 hover:text-white transition mb-3'>Show changes</button>
             </div>
         </div>
     </section>
