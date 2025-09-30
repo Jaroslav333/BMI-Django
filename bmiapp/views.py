@@ -11,7 +11,8 @@ def index(request):
     num_users = Bmi.objects.all().count()
     all_users = Bmi.objects.all()
     avg_bmi = all_users.aggregate(Avg('result'))
-    avg_bmi_value = round(avg_bmi['result__avg'], 2)
+    avg_raw = avg_bmi.get('result__avg') 
+    avg_bmi_value = round(avg_bmi['result__avg'], 2) if avg_raw else None
     max_bmi = all_users.aggregate(Max('result'))
     min_bmi = all_users.aggregate(Min('result'))
 
@@ -22,26 +23,33 @@ def index(request):
     obese = Bmi.objects.filter(category='Obese').count()
     extrem_obese = Bmi.objects.filter(category='Extremely obese').count()
 
-    ## Graph
     occurence_number = [underweight, normal_weight, overweight, obese, extrem_obese]
     categories = ['Underweight', 'Normal weight', 'Overweight', 'Obese', 'Extreme obese']
-    fig, ax = plt.subplots()
-    frequency = pd.Series(index=categories, data=occurence_number)
-    frequency.plot(kind='pie', autopct='%1.1f%%', startangle=90, ax=ax)
-    plt.title('BMI Categories')
-    plt.ylabel('')
-    # plt.show()
 
-    # insert graph into memory as a png image
-    buffer = io.BytesIO()
-    fig.savefig(buffer, format='png')
-    buffer.seek(0)
-    image_png = buffer.getvalue()
-    buffer.close()
+    ## Graph
+    total = sum(occurence_number)
+    graph_message = ''
+    if total > 0:  
+        fig, ax = plt.subplots()
+        frequency = pd.Series(index=categories, data=occurence_number)
+        frequency.plot(kind='pie', autopct='%1.1f%%', startangle=90, ax=ax)
+        plt.title('BMI Categories')
+        plt.ylabel('')
+        # plt.show()
 
-    # encode graph into base64
-    graph_base64 = base64.b64encode(image_png).decode('utf-8')
-    graph = 'data:image/png;base64,' + graph_base64
+        # insert graph into memory as a png image
+        buffer = io.BytesIO()
+        fig.savefig(buffer, format='png')
+        buffer.seek(0)
+        image_png = buffer.getvalue()
+        buffer.close()
+
+        # encode graph into base64
+        graph_base64 = base64.b64encode(image_png).decode('utf-8')
+        graph = 'data:image/png;base64,' + graph_base64
+    else:
+        graph = None
+        graph_message = 'The graph cannot be displayed, the data is not available. You must enter data and perform a reset.'
 
     result = ''
     bmi_category = ''
@@ -84,4 +92,5 @@ def index(request):
         'obese':obese,
         'extrem_obese':extrem_obese,
         'graph':graph,
+        'graph_message':graph_message,
     })

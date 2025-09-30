@@ -58,9 +58,14 @@
                 </div>
             </div>
             <div class='mt-2.5'>
-                <img src="{{ graph }}" alt="" class="shadow-lg rounded max-w-sm mx-auto md:max-w-md">
-                <button type='button' onclick='location.reload()' class='w-[130px] text-gray-300 bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 hover:text-white transition mb-3'>Show changes</button>
+                {% if graph %}
+                    <img id="bmi-graph" src="{{ graph }}" alt="" class="shadow-lg rounded max-w-sm mx-auto md:max-w-md mb-5">
+                {% else %}
+                    <p>{{ graph_message }}</p>
+                {% endif %}
+                
             </div>
         </div>
     </section>
+
 {% endblock content %}
