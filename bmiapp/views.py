@@ -108,4 +108,12 @@ def export_csv(request):
     for item in Bmi.objects.all():
         writer.writerow([item.id, item.result, item.category, item.created_at])
 
-        return response 
+        return response
+
+def delete_data(request):
+    all_data = Bmi.objects.all()
+    all_data.delete()
+    return redirect('message-url')
+
+def message(request):
+    return render(request, 'bmiapp/message.html') 

@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% load static tailwind_tags %}
+
+{% block title %}Message{% endblock title %}
+
+{% block css_files %}
+    {% tailwind_css %}
+{% endblock css_files %}
+
+{% block content %}
+    <div>
+        <h1>All data were succesfully deleted</h1>
+        <a href="{% url "index-url" %}">Back to main page</a>
+    </div>  
+{% endblock content %}
