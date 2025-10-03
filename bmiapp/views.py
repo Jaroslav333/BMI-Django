@@ -4,7 +4,9 @@ from .models import Bmi
 from django.db.models import Avg, Max, Min
 import pandas as pd
 import matplotlib.pyplot as plt
-import io, base64 
+import io, base64
+import csv
+from django.http import HttpResponse  
 
 def index(request):
     # Statistics
@@ -94,3 +96,16 @@ def index(request):
         'graph':graph,
         'graph_message':graph_message,
     })
+
+# function for export data from database to csv file
+def export_csv(request):
+    response = HttpResponse(content_type='text/csv')
+    response['Content-Disposition'] = 'attachment; filename="bmi_data.csv"'
+
+    writer = csv.writer(response)
+    writer.writerow(['ID', 'result', 'category', 'created_at'])
+
+    for item in Bmi.objects.all():
+        writer.writerow([item.id, item.result, item.category, item.created_at])
+
+        return response 
