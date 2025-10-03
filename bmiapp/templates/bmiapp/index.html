@@ -65,6 +65,17 @@
                 {% endif %}
                 
             </div>
+            <div>
+                {% if num_users > 0 %}
+                    <h2>Export data to CSV file</h2>
+                    <form action="{% url "export-csv-url" %}" method='POST'>
+                        {% csrf_token %}
+                        <button>Export</button>
+                    </form>
+                {% else %}
+                    <p>To export data database cannot be empty</p>
+                {% endif %}
+            </div>
         </div>
     </section>
 
