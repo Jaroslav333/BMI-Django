@@ -8,8 +8,10 @@
 {% endblock css_files %}
 
 {% block content %}
-    <div>
-        <h1>All data were succesfully deleted</h1>
-        <a href="{% url "index-url" %}">Back to main page</a>
-    </div>  
+    <section class='h-screen w-full flex flex-col'>
+        <div class='flex flex-col justify-center items-center h-1/6 m-auto px-5 py-3 bg-black rounded-xl drop-shadow-2xl shadow-2xl'>
+            <h1 class='p-0.5 mt-1 text-gray-300'>All data were succesfully deleted !</h1>
+            <a href="{% url "index-url" %}" class='w-[130px] text-gray-300 bg-indigo-600 rounded-sm mt-2.5 focus:outline-none hover:bg-indigo-700 text-[14px] text-center hover:text-white transition mb-3 p-1'>Back to main page</a>
+        </div>
+    </section> 
 {% endblock content %}
