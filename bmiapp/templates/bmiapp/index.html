@@ -78,7 +78,7 @@
                 {% if num_users > 0 %}
                     <form action="{% url "delete-data-url" %}" method='POST'>
                         {% csrf_token %}
-                        <button onclick='return confirm("Do you want really delete all database ?")'>Delete database</button>
+                        <button class='w-[130px] text-gray-300 bg-red-700 rounded-sm mt-2.5 focus:outline-none hover:bg-red-600 hover:text-white transition mb-3' onclick='return confirm("Do you want really delete all database ?")'>Delete database</button>
                     </form>
                 {% endif %}
             </div>
